@@ -86,6 +86,7 @@ export VERSION=1.2.3-beta
 ./gitian-build.py -j 3 -m 5000 -d --detach-sign --no-commit -b $NAME $VERSION
 ```
 とする。
+`-j 3`の部分も適当にCPUのコア数+1ぐらいにしておくとちょっと早く終わるかも
 
 ### GPG署名
 ```

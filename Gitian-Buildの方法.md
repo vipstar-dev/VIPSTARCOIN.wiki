@@ -102,4 +102,6 @@ git commit -S -a -m "Add $NAME $VERSION non-code signed signatures"
 git push --set-upstream $NAME $VERSION-not-codesigned
 ```
 
+あとは、GitHub上でgitian.sigsの内容をvipstar-devにPR送れば大体OK
+
 おわり

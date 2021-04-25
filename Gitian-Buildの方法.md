@@ -59,7 +59,7 @@ cp MacOSX10.14.sdk.tar.gz gitian-builder/inputs
 ```
 
 ### Gitian Builderを書き換える
-なんかWSL2の中でDocker動かすとなんかうまくいかないので、204行目あたりの
+なんかWSL2の中でDocker動かすとなんかうまくいかないので、`gitian-builder/bin/make-base-vm`204行目あたりの
 ```
 RUN echo 'Acquire::http { Proxy "$MIRROR_BASE"; };' > /etc/apt/apt.conf.d/50cacher
 ```

@@ -1,5 +1,5 @@
 ## WSL2(Ubuntu 18.04)とDockerを用いたGitian Build
-とりあえず、現状Gitian Buildは可能だが、ちょっと面倒くさい。
+とりあえず、現状Gitian Buildは可能だが、ちょっと癖があったのでメモ書き。
 特に、Dockerを使う場合。(個人的には一番簡単だけど)  
 Dockerはセットアップ済みとする。  
 [このページ](https://techmedia-think.hatenablog.com/entry/2021/01/27/211133)を参考にした。
@@ -29,6 +29,7 @@ export GPG_TTY=$(tty)
 
 
 ### 前準備
+本来ならば`apt-cacher-ng`は`./gitian-build.py -d --setup`実行時に自動的にインストールされるが、残念ながらWSLではインストールしたものがdeamonとして自動起動しない設定になっているので、あらかじめインストールしておき、`sudo service apt-cacher-ng start`で起動させる
 ```bash
 sudo apt install python3-dev git cpio apt-cacher-ng
 sudo service apt-cacher-ng start
@@ -59,13 +60,6 @@ find Xcode.app -type d -name MacOSX.sdk -exec sh -c 'tar --transform="s/MacOSX.s
 mkdir -p gitian-builder/inputs
 cp MacOSX10.14.sdk.tar.gz gitian-builder/inputs
 ```
-
-### Gitian Builderを書き換える
-なんかWSL2の中でDocker動かすとなんかうまくいかないので、`gitian-builder/bin/make-base-vm`204行目あたりの
-```
-RUN echo 'Acquire::http { Proxy "$MIRROR_BASE"; };' > /etc/apt/apt.conf.d/50cacher
-```
-という記述を消すか、`#`を使ってコメントアウトする
 
 ### Gitian Build開始
 今回はmaster-1.2ブランチをビルドするので

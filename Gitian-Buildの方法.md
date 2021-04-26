@@ -1,6 +1,7 @@
 ## WSL2(Ubuntu 18.04)とDockerを用いたGitian Build
 とりあえず、現状Gitian Buildは可能だが、ちょっと面倒くさい。
 特に、Dockerを使う場合。(個人的には一番簡単だけど)  
+Dockerはセットアップ済みとする。  
 [このページ](https://techmedia-think.hatenablog.com/entry/2021/01/27/211133)を参考にした。
 ### GPG鍵の用意
 ```
@@ -29,7 +30,8 @@ export GPG_TTY=$(tty)
 
 ### 前準備
 ```bash
-sudo apt install python3-dev git cpio
+sudo apt install python3-dev git cpio apt-cacher-ng
+sudo service apt-cacher-ng start
 cd ~
 git clone https://github.com/vipstar-dev/VIPSTARCOIN
 cp VIPSTARCOIN/contrib/gitian-build.py .

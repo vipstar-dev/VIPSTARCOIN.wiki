@@ -29,7 +29,7 @@ export GPG_TTY=$(tty)
 
 ### 前準備
 ```bash
-sudo apt install python3-dev cpio
+sudo apt install python3-dev git cpio
 cd ~
 git clone https://github.com/vipstar-dev/VIPSTARCOIN
 cp VIPSTARCOIN/contrib/gitian-build.py .
